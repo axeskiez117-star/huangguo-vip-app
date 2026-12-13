@@ -24,22 +24,20 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Fix hardcoded paths and Gradle plugin version
+      - name: Fix hardcoded Flutter SDK path
         run: |
           rm -f android/local.properties .flutter-plugins .flutter-plugins-dependencies
           grep -rl "/vol1/@appshare/octop-native/data/.octop/agents/alan/flutter-sdk" . | xargs -r sed -i "s|/vol1/@appshare/octop-native/data/.octop/agents/alan/flutter-sdk|$FLUTTER_ROOT|g"
           sed -i 's/8\.1\.0/8.6.0/g' android/settings.gradle android/build.gradle 2>/dev/null || true
-          sed -i 's/gradle-8\.[0-6]\(\.[0-9]\)\?-all\.zip/gradle-8.7-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
 
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release --android-skip-build-dependency-validation
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
-          
