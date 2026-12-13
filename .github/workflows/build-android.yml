@@ -13,6 +13,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Remove developer local.properties
+        run: rm -f android/local.properties
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -35,4 +38,3 @@ jobs:
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
-          
