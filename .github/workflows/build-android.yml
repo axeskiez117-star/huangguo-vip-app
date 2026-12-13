@@ -36,12 +36,12 @@ jobs:
         run: |
           flutter build apk --release || true
           echo "=== Found APK files ==="
-          find build -name "*.apk"
+          find . -name "*.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-release
-          path: build/**/*.apk
+          path: "**/*.apk"
           if-no-files-found: error
           
